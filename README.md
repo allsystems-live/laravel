@@ -64,7 +64,7 @@ Put the binding in a service provider's `register()`. With nothing bound, every 
 
 ## Run it
 
-Prerequisites: PHP 8.2–8.4, Composer.
+Prerequisites: PHP 8.3–8.4 for development (Pint needs 8.3; the package itself supports 8.2), Composer.
 
 ```bash
 composer install
