@@ -66,11 +66,16 @@ jobs:
             "orchestra/testbench:${{ matrix.testbench }}"
           composer require --no-update \
             "illuminate/contracts:^${{ matrix.laravel }}.0"
+          # Pint ^1.32.3 needs PHP 8.3, so the 8.2 cell skips it.
+          if [ "${{ matrix.php }}" = "8.2" ]; then
+            composer remove --dev --no-update laravel/pint
+          fi
 
       - name: Install
         run: composer update --prefer-dist --no-interaction --no-progress
 
       - name: Pint
+        if: matrix.php != '8.2'
         run: vendor/bin/pint --test
 
       - name: PHPStan
