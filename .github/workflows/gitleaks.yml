@@ -1,4 +1,4 @@
-# allsystems/laravel's own copy of JMWD-Platform/ci-workflows main's .github/workflows/gitleaks.yml (823f402).
+# allsystems/laravel's own copy of JMWD-Platform/ci-workflows main's .github/workflows/gitleaks.yml (2331398).
 # This repo is public and ci-workflows is internal, so GitHub cannot run the shared required workflow here:
 # enterprise ruleset 27946839 "Required gitleaks" excludes laravel, and this file keeps its secret scan.
 # Keep it in step with the shared file; only this header differs.
@@ -41,7 +41,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
           persist-credentials: false
