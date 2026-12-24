@@ -4,3 +4,5 @@ parameters:
         - src
         - tests
     treatPhpDocTypesAsCertain: false
+    # A cache per checkout, so parallel builds never share one.
+    tmpDir: .phpstan-cache
